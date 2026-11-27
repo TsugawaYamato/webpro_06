@@ -213,3 +213,15 @@ app.post("/keiyo2/update/:number", (req, res) => {
 
   res.redirect("/keiyo2");
 });
+
+app.get("/keiyo2/delete/:number", (req, res) => {
+  const number = req.params.number;
+
+  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+    return res.status(404).send("指定された駅はありません。");
+  }
+
+  station2.splice(Number(number), 1);
+
+  res.redirect("/keiyo2");
+});
