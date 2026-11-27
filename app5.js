@@ -5,6 +5,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
@@ -136,7 +137,6 @@ app.get("/MHmain_form", (req, res) => {
   res.sendFile(__dirname + "/public/MHmain_add.html");
 });
 
-// 第9回：授業資料のサンプルデータ（現在の統計値ではない）
 let station2 = [
   { id: 1, code: "JE01", name: "東京駅", change: "総武本線，中央線，etc", passengers: 403831, distance: 0 },
   { id: 2, code: "JE02", name: "八丁堀駅", change: "日比谷線", passengers: 31071, distance: 1.2 },
@@ -151,8 +151,8 @@ app.get("/keiyo2", (req, res) => {
   res.render("keiyo2", { data: station2 });
 });
 
-app.get("/keiyo2_add", (req, res) => {
-  const { code, name, change, passengers, distance } = req.query;
+app.post("/keiyo2_add", (req, res) => {
+  const { code, name, change, passengers, distance } = req.body;
   if (typeof code !== "string" || !code.trim() ||
       typeof name !== "string" || !name.trim() ||
       typeof passengers !== "string" || !passengers.trim() ||
@@ -169,10 +169,47 @@ app.get("/keiyo2_add", (req, res) => {
   res.redirect("/keiyo2");
 });
 
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect("/public/keiyo2_new.html");
+});
+
+app.get("/keiyo2/edit/:number", (req, res) => {
+  const number = req.params.number;
+
+  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+    return res.status(404).send("指定された駅はありません。");
+  }
+
+  const detail = station2[Number(number)];
+
+  res.render("keiyo2_edit", {
+    id: Number(number),
+    data: detail
+  });
+});
+
 app.get("/keiyo2/:number", (req, res) => {
   const number = req.params.number;
   if (!/^\d+$/.test(number) || !station2[Number(number)]) {
     return res.status(404).send("指定された駅はありません。");
   }
-  res.render("keiyo2_detail", { data: station2[Number(number)] });
+  res.render("keiyo2_detail", {
+    id: Number(number),
+     data: station2[Number(number)] });
+});
+
+app.post("/keiyo2/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+    return res.status(404).send("指定された駅はありません。");
+  }
+
+  station2[Number(number)].code = req.body.code;
+  station2[Number(number)].name = req.body.name;
+  station2[Number(number)].change = req.body.change;
+  station2[Number(number)].passengers = Number(req.body.passengers);
+  station2[Number(number)].distance = Number(req.body.distance);
+
+  res.redirect("/keiyo2");
 });
