@@ -6,7 +6,7 @@ flowchart TD
     B -->|一覧に戻る| A
     A -->|追加| C["GET /keiyo2/create"]
     C -->|リダイレクト| D["入力 /public/keiyo2_new.html"]
-    D -->|登録| E["POST /keiyo2"]
+    D -->|登録| E["POST /keiyo2_add"]
     E -->|一覧へ| A
     B -->|編集| F["編集 /keiyo2/edit/:number"]
     F -->|更新| G["POST /keiyo2/update/:number"]
