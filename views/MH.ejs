@@ -2,26 +2,23 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>MONSTER HUNTER歴代メインモンスター</title>
+  <title>看板モンスター一覧</title>
 </head>
 <body>
-   <h2>メインモンスター一覧</h2>
-
-    <table border="1">
-        <tr>
-            <th>ID</th>
-            <th>作品名</th>
-            <th>モンスター名</th>
-        </tr>
-
-        <% for (const [number, row] of data.entries()) { %>
-        <tr>
+  <h2>看板モンスター一覧</h2>
+  <p>各作品のパッケージに描かれた看板モンスターを、作品の略称とともに掲載しています。</p>
+  <table border="1">
+    <tr><th>ID</th><th>作品名（略称）</th><th>看板モンスター名</th></tr>
+    <% let number = 0; %>
+    <% for (let row of data) { %>
+      <tr>
         <td><%= row.id %></td>
         <td><%= row.code %></td>
         <td><a href="/monsters/<%= number %>"><%= row.name %></a></td>
       </tr>
+      <% number += 1; %>
     <% } %>
-    </table>
-    <p><a href="/monsters/create">モンスターを追加する</a></p>
+  </table>
+  <p><a href="/monsters/create">看板モンスターを追加する</a></p>
 </body>
 </html>

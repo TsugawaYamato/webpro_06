@@ -2,22 +2,38 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title><%= weapon.name %>の編集</title>
+  <title>武器種の登録・編集</title>
 </head>
 <body>
-  <h2><%= weapon.name %>の編集</h2>
-  <form action="/weapons/update/<%= number %>" method="POST">
+  <% if (editing) { %>
+    <h2><%= weapon.name %>の編集</h2>
+  <% } else { %>
+    <h2>武器種を追加する</h2>
+  <% } %>
+  <form action="<%= action %>" method="POST">
+    <% if (editing) { %>
+      <input type="hidden" name="id" value="<%= weapon.id %>">
+    <% } %>
     <p><label for="name">武器種名</label>
       <input type="text" id="name" name="name" value="<%= weapon.name %>" required></p>
-    <p><label for="category">分類</label>
-      <select id="category" name="category" required>
-        <option value="近接"<% if (weapon.category === "近接") { %> selected<% } %>>近接</option>
-        <option value="遠距離"<% if (weapon.category === "遠距離") { %> selected<% } %>>遠距離</option>
-      </select></p>
+    <p>分類
+      <input type="radio" name="category" id="melee" value="近接" <% if (weapon.category == "近接") { %>checked<% } %> required>
+      <label for="melee">近接</label>
+      <input type="radio" name="category" id="ranged" value="遠距離" <% if (weapon.category == "遠距離") { %>checked<% } %> required>
+      <label for="ranged">遠距離</label>
+    </p>
     <p><label for="description">特徴</label>
-      <textarea id="description" name="description" required><%= weapon.description %></textarea></p>
-    <p><button type="submit">更新</button></p>
+      <input type="text" id="description" name="description" value="<%= weapon.description %>" required></p>
+    <% if (editing) { %>
+      <input type="submit" value="更新">
+    <% } else { %>
+      <input type="submit" value="登録">
+    <% } %>
   </form>
-  <p><a href="/weapons/<%= number %>">詳細に戻る</a></p>
+  <% if (editing) { %>
+    <p><a href="<%= back %>">詳細に戻る</a></p>
+  <% } else { %>
+    <p><a href="<%= back %>">一覧に戻る</a></p>
+  <% } %>
 </body>
 </html>

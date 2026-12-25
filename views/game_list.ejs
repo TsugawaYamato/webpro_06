@@ -8,13 +8,15 @@
   <h2>ゲーム作品一覧</h2>
   <table border="1">
     <tr><th>ID</th><th>作品名</th><th>ジャンル</th><th>対応機種</th></tr>
-    <% for (const [number, game] of games.entries()) { %>
+    <% let number = 0; %>
+    <% for (let row of games) { %>
       <tr>
-        <td><%= game.id %></td>
-        <td><a href="/games/<%= number %>"><%= game.name %></a></td>
-        <td><%= game.genre %></td>
-        <td><%= game.platform %></td>
+        <td><%= row.id %></td>
+        <td><a href="/games/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.genre %></td>
+        <td><%= row.platform %></td>
       </tr>
+      <% number += 1; %>
     <% } %>
   </table>
   <p><a href="/games/create">ゲーム作品を追加する</a></p>

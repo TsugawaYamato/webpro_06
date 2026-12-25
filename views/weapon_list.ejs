@@ -8,12 +8,14 @@
   <h2>武器種一覧</h2>
   <table border="1">
     <tr><th>ID</th><th>武器種名</th><th>分類</th></tr>
-    <% for (const [number, weapon] of weapons.entries()) { %>
+    <% let number = 0; %>
+    <% for (let row of weapons) { %>
       <tr>
-        <td><%= weapon.id %></td>
-        <td><a href="/weapons/<%= number %>"><%= weapon.name %></a></td>
-        <td><%= weapon.category %></td>
+        <td><%= row.id %></td>
+        <td><a href="/weapons/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.category %></td>
       </tr>
+      <% number += 1; %>
     <% } %>
   </table>
   <p><a href="/weapons/create">武器種を追加する</a></p>

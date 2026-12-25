@@ -2,14 +2,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>モンスターの削除確認</title>
+  <title>看板モンスターの削除確認</title>
 </head>
 <body>
-  <h2>モンスターの削除確認</h2>
+  <h2>看板モンスターの削除確認</h2>
   <p><%= monster.code %>の「<%= monster.name %>」を削除しますか？</p>
   <form action="/monsters/delete/<%= number %>" method="POST">
     <input type="hidden" name="id" value="<%= monster.id %>">
-    <button type="submit">削除する</button>
+    <input type="submit" value="削除する">
   </form>
   <p><a href="/monsters/<%= number %>">キャンセルして詳細に戻る</a></p>
 </body>

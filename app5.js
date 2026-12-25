@@ -5,7 +5,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: false }));
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
@@ -66,9 +66,6 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
-app.listen(8080, () => console.log("Example app listening on port 8080!"));
-
-app.use("/public", express.static(__dirname + "/public"));
 let station = [
   { id: 1, code: "JE01", name: "東京駅" },
   { id: 2, code: "JE07", name: "舞浜駅" },
@@ -90,118 +87,30 @@ app.get("/keiyo_add", (req, res) => {
   let newdata = { id: id, code: code, name: name };
   station.push(newdata);
 
-  
   res.render("db2", { data: station });
 });
 
-app.use("/public", express.static(__dirname + "/public"));
+// 国内版のパッケージを飾る看板モンスターを作品ごとに記録する。
 let mh = [
   { id: 1, code: "MH", name: "リオレウス" },
   { id: 2, code: "MHG", name: "リオレウス亜種" },
   { id: 3, code: "MHP", name: "リオレウス" },
   { id: 4, code: "MH2", name: "クシャルダオラ" },
   { id: 5, code: "MHP2nd", name: "ティガレックス" },
-  { id: 6, code: "MHP2ndG", name: "ナルがクルガ" },
-  { id: 7, code: "MH3rd", name: "ラギアクルス" },
-  { id: 8, code: "MHP3", name: "ジンオウガ" },
+  { id: 6, code: "MHP2ndG", name: "ナルガクルガ" },
+  { id: 7, code: "MH3", name: "ラギアクルス" },
+  { id: 8, code: "MHP3rd", name: "ジンオウガ" },
   { id: 9, code: "MH3G", name: "ブラキディオス" },
   { id: 10, code: "MH4", name: "ゴア・マガラ" },
   { id: 11, code: "MH4G", name: "セルレギオス" },
   { id: 12, code: "MHX", name: "ディノバルド" },
   { id: 13, code: "MHXX", name: "バルファルク" },
-  { id: 14, code: "MHWORLD", name: "ネルギガンテ" },
-  { id: 15, code: "MHW:ICEBORNE", name: "イヴェルカーナ" },
-  { id: 16, code: "MRISE", name: "マガイマガド" },
-  { id: 17, code: "MHR:SUNBRAKE", name: "メル・ゼナ" },
-  { id: 18, code: "MHWILDS", name: "アルシュベルド" }
+  { id: 14, code: "MHWorld", name: "ネルギガンテ" },
+  { id: 15, code: "MHW:Iceborne", name: "イヴェルカーナ" },
+  { id: 16, code: "MHRise", name: "マガイマガド" },
+  { id: 17, code: "MHR:SUNBREAK", name: "メル・ゼナ" },
+  { id: 18, code: "MHWilds", name: "アルシュベルド" }
 ];
-
-app.get(["/MHmain", "/monsters"], (req, res) => {
-  res.render("MH", { data: mh });
-});
-
-app.get(["/MHmain_form", "/monsters/create"], (req, res) => {
-  res.sendFile(__dirname + "/public/MHmain_add.html");
-});
-
-app.get("/monsters/:number", (req, res) => {
-  const number = req.params.number;
-  if (!/^\d+$/.test(number) || !mh[Number(number)]) {
-    return res.status(404).send("指定されたモンスターはありません。");
-  }
-
-  res.render("monster_detail", { monster: mh[Number(number)], number });
-});
-
-app.get("/monsters/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const monster = mh[Number(number)];
-  if (!/^\d+$/.test(number) || !monster) {
-    return res.status(404).send("指定されたモンスターはありません。");
-  }
-
-  res.render("monster_edit", { monster, number });
-});
-
-app.post("/monsters/update/:number", (req, res) => {
-  const number = req.params.number;
-  const monster = mh[Number(number)];
-  if (!/^\d+$/.test(number) || !monster) {
-    return res.status(404).send("指定されたモンスターはありません。");
-  }
-
-  const { code, name } = req.body || {};
-  if (typeof code !== "string" || !code.trim() ||
-      typeof name !== "string" || !name.trim()) {
-    return res.status(400).send("作品名とモンスター名を入力してください。");
-  }
-
-  monster.code = code.trim();
-  monster.name = name.trim();
-  res.redirect("/monsters");
-});
-
-app.get("/monsters/delete/:number", (req, res) => {
-  const number = req.params.number;
-  const monster = mh[Number(number)];
-  if (!/^\d+$/.test(number) || !monster) {
-    return res.status(404).send("指定されたモンスターはありません。");
-  }
-
-  res.render("monster_delete", { monster, number });
-});
-
-app.post("/monsters/delete/:number", (req, res) => {
-  const number = req.params.number;
-  const monster = mh[Number(number)];
-  if (!/^\d+$/.test(number) || !monster) {
-    return res.status(404).send("指定されたモンスターはありません。");
-  }
-  if (req.body?.id !== String(monster.id)) {
-    return res.status(409).send("一覧が変わりました。一覧を開き直してから削除してください。");
-  }
-
-  mh.splice(Number(number), 1);
-  res.redirect("/monsters");
-});
-
-app.get("/MHmain_add", (req, res) => {
-  res.redirect("/monsters/create");
-});
-
-let nextMonsterId = Math.max(0, ...mh.map(monster => monster.id)) + 1;
-
-app.post("/monsters", (req, res) => {
-  const { code, name } = req.body || {};
-  if (typeof code !== "string" || !code.trim() ||
-      typeof name !== "string" || !name.trim()) {
-    return res.status(400).send("作品名とモンスター名を入力してください。");
-  }
-
-  mh.push({ id: nextMonsterId, code: code.trim(), name: name.trim() });
-  nextMonsterId += 1;
-  res.redirect("/monsters");
-});
 
 const weapons = [
   { id: 1, name: "大剣", category: "近接", description: "溜め斬りで一撃を狙う武器。" },
@@ -220,106 +129,12 @@ const weapons = [
   { id: 14, name: "ヘビィボウガン", category: "遠距離", description: "動きは重いが、離れた位置から威力の高い射撃を狙える武器。" }
 ];
 
-app.get("/weapons", (req, res) => {
-  res.render("weapon_list", { weapons });
-});
-
-app.get("/weapons/create", (req, res) => {
-  res.sendFile(__dirname + "/public/weapon_add.html");
-});
-
-app.get("/weapons/:number", (req, res) => {
-  const number = req.params.number;
-  const weapon = weapons[Number(number)];
-  if (!/^\d+$/.test(number) || !weapon) {
-    return res.status(404).send("指定された武器種はありません。");
-  }
-
-  res.render("weapon_detail", { weapon, number });
-});
-
-app.get("/weapons/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const weapon = weapons[Number(number)];
-  if (!/^\d+$/.test(number) || !weapon) {
-    return res.status(404).send("指定された武器種はありません。");
-  }
-
-  res.render("weapon_edit", { weapon, number });
-});
-
-function readWeaponForm(body) {
-  const { name, category, description } = body || {};
-  if (typeof name !== "string" || !name.trim() ||
-      (category !== "近接" && category !== "遠距離") ||
-      typeof description !== "string" || !description.trim()) {
-    return null;
-  }
-
-  return { name: name.trim(), category, description: description.trim() };
-}
-
-let nextWeaponId = Math.max(0, ...weapons.map(weapon => weapon.id)) + 1;
-
-app.post("/weapons", (req, res) => {
-  const fields = readWeaponForm(req.body);
-  if (!fields) {
-    return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
-  }
-
-  weapons.push({ id: nextWeaponId, ...fields });
-  nextWeaponId += 1;
-  res.redirect("/weapons");
-});
-
-app.post("/weapons/update/:number", (req, res) => {
-  const number = req.params.number;
-  const weapon = weapons[Number(number)];
-  if (!/^\d+$/.test(number) || !weapon) {
-    return res.status(404).send("指定された武器種はありません。");
-  }
-
-  const fields = readWeaponForm(req.body);
-  if (!fields) {
-    return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
-  }
-
-  weapon.name = fields.name;
-  weapon.category = fields.category;
-  weapon.description = fields.description;
-  res.redirect("/weapons");
-});
-
-app.get("/weapons/delete/:number", (req, res) => {
-  const number = req.params.number;
-  const weapon = weapons[Number(number)];
-  if (!/^\d+$/.test(number) || !weapon) {
-    return res.status(404).send("指定された武器種はありません。");
-  }
-
-  res.render("weapon_delete", { weapon, number });
-});
-
-app.post("/weapons/delete/:number", (req, res) => {
-  const number = req.params.number;
-  const weapon = weapons[Number(number)];
-  if (!/^\d+$/.test(number) || !weapon) {
-    return res.status(404).send("指定された武器種はありません。");
-  }
-  if (req.body?.id !== String(weapon.id)) {
-    return res.status(409).send("一覧が変わりました。一覧を開き直してから削除してください。");
-  }
-
-  weapons.splice(Number(number), 1);
-  res.redirect("/weapons");
-});
-
 const games = [
   {
     id: 1,
     name: "モンスターハンター：ワールド",
     genre: "ハンティングアクション",
-    platform: "PS4、Xbox One（海外版）、PC",
+    platform: "PS4、Xbox One、PC",
     description: "新大陸の調査団に加わり、各地の生態系を調べながら大型モンスターを狩猟する。"
   },
   {
@@ -349,117 +164,293 @@ const games = [
   { id: 14, name: "モンスターハンター4G", genre: "ハンティングアクション", platform: "Nintendo 3DS", description: "モンスターハンター4を拡張し、G級クエストやセルレギオスを加えた作品。" },
   { id: 15, name: "モンスターハンタークロス", genre: "ハンティングアクション", platform: "Nintendo 3DS", description: "狩猟スタイルと狩技の組み合わせで、同じ武器種でも立ち回りを変えられる。" },
   { id: 16, name: "モンスターハンターダブルクロス", genre: "ハンティングアクション", platform: "Nintendo 3DS、Nintendo Switch", description: "クロスを拡張した作品。G級クエストと新しい狩猟スタイルが加わり、バルファルクなどが登場する。" },
-  { id: 17, name: "モンスターハンターワールド：アイスボーン", genre: "ハンティングアクション（大型拡張）", platform: "PS4、Xbox One（海外版）、PC", description: "ワールドの大型拡張。雪と氷に覆われた地域を調査し、マスターランクのクエストに挑む。" },
+  { id: 17, name: "モンスターハンターワールド：アイスボーン", genre: "ハンティングアクション（大型拡張）", platform: "PS4、Xbox One、PC", description: "ワールドの大型拡張。雪と氷に覆われた地域を調査し、マスターランクのクエストに挑む。" },
   { id: 18, name: "モンスターハンターライズ：サンブレイク", genre: "ハンティングアクション（大型拡張）", platform: "Nintendo Switch、PS4、PS5、Xbox One、Xbox Series X/S、PC", description: "ライズの大型拡張。観測拠点エルガドを拠点に、メル・ゼナなどが登場するマスターランクの狩りへ向かう。" }
 ];
 
-let nextGameId = Math.max(0, ...games.map(game => game.id)) + 1;
+// 作成時だけ番号を進める。削除しても、使ったIDを再発行しない。
+let nextMonsterId = mh.length + 1;
+let nextWeaponId = weapons.length + 1;
+let nextGameId = games.length + 1;
 
-function readGameForm(body) {
-  const { name, genre, platform, description } = body || {};
-  if (![name, genre, platform, description].every(value =>
-    typeof value === "string" && value.trim()
-  )) {
-    return null;
-  }
-
-  return {
-    name: name.trim(),
-    genre: genre.trim(),
-    platform: platform.trim(),
-    description: description.trim()
-  };
+// 第9回の画面では0から始まる配列の位置を使う。
+function hasNumber(rows, number) {
+  const n = Number(number);
+  return number == "" + n && n >= 0 && n < rows.length && Math.floor(n) == n;
 }
 
+// 前後の空白を除き、途中にある空白は残す。
+// 同じ入力欄が複数回送られたときは配列になるので受け付けない。
+function readText(value) {
+  if (!value || value.push || !value.length || !value[0]) return "";
+  let text = "";
+  let spaces = "";
+  for (let i = 0; i < value.length; i++) {
+    const c = value[i];
+    if (c == " " || c == "　" || c == "\t" || c == "\n" || c == "\r") {
+      if (text != "") spaces += c;
+    } else {
+      text += spaces + c;
+      spaces = "";
+    }
+  }
+  return text;
+}
+
+// 編集・削除のフォームを開いてから配列の位置が変わっていないか確認する。
+function checkTarget(rows, number, id, res) {
+  if (!hasNumber(rows, number)) {
+    res.status(404).send("指定されたデータはありません。");
+    return false;
+  }
+  if (readText(id) != "" + rows[number].id) {
+    res.status(409).send("一覧が変わりました。一覧を開き直してください。");
+    return false;
+  }
+  return true;
+}
+
+function readMonster(body) {
+  const code = readText(body.code);
+  const name = readText(body.name);
+  if (!code || !name) return null;
+  return { code: code, name: name };
+}
+
+function readWeapon(body) {
+  const name = readText(body.name);
+  const category = readText(body.category);
+  const description = readText(body.description);
+  if (!name || !description) return null;
+  if (category != "近接" && category != "遠距離") return null;
+  return { name: name, category: category, description: description };
+}
+
+function readGame(body) {
+  const name = readText(body.name);
+  const genre = readText(body.genre);
+  const platform = readText(body.platform);
+  const description = readText(body.description);
+  if (!name || !genre || !platform || !description) return null;
+  return { name: name, genre: genre, platform: platform, description: description };
+}
+
+app.get("/MHmain", (req, res) => {
+  res.redirect("/monsters");
+});
+
+app.get("/MHmain_form", (req, res) => {
+  res.redirect("/monsters/create");
+});
+
+app.get("/MHmain_add", (req, res) => {
+  res.redirect("/monsters/create");
+});
+
+// 看板モンスターの画面
+app.get("/monsters", (req, res) => {
+  res.render("MH", { data: mh });
+});
+
+app.get("/monsters/create", (req, res) => {
+  res.render("monster_edit", {
+    monster: { code: "", name: "" },
+    action: "/monsters", back: "/monsters", editing: false
+  });
+});
+
+app.get("/monsters/:number", (req, res) => {
+  const number = req.params.number;
+  if (!hasNumber(mh, number)) {
+    return res.status(404).send("指定された看板モンスターはありません。");
+  }
+  res.render("monster_detail", { monster: mh[number], number: number });
+});
+
+app.get("/monsters/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if (!hasNumber(mh, number)) {
+    return res.status(404).send("指定された看板モンスターはありません。");
+  }
+  res.render("monster_edit", {
+    monster: mh[number],
+    action: "/monsters/update/" + number, back: "/monsters/" + number, editing: true
+  });
+});
+
+app.get("/monsters/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if (!hasNumber(mh, number)) {
+    return res.status(404).send("指定された看板モンスターはありません。");
+  }
+  res.render("monster_delete", { monster: mh[number], number: number });
+});
+
+function addMonster(row) {
+  row.id = nextMonsterId;
+  nextMonsterId += 1;
+  mh.push(row);
+}
+
+app.post("/monsters", (req, res) => {
+  const row = readMonster(req.body);
+  if (!row) return res.status(400).send("作品名と看板モンスター名を入力してください。");
+  addMonster(row);
+  res.redirect("/monsters");
+});
+
+app.post("/monsters/update/:number", (req, res) => {
+  const number = req.params.number;
+  if (!checkTarget(mh, number, req.body.id, res)) return;
+  const row = readMonster(req.body);
+  if (!row) return res.status(400).send("作品名と看板モンスター名を入力してください。");
+  row.id = mh[number].id;
+  mh[number] = row;
+  res.redirect("/monsters");
+});
+
+app.post("/monsters/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if (!checkTarget(mh, number, req.body.id, res)) return;
+  mh.splice(number, 1);
+  res.redirect("/monsters");
+});
+
+// 武器種の画面
+app.get("/weapons", (req, res) => {
+  res.render("weapon_list", { weapons: weapons });
+});
+
+app.get("/weapons/create", (req, res) => {
+  res.render("weapon_edit", {
+    weapon: { name: "", category: "", description: "" },
+    action: "/weapons", back: "/weapons", editing: false
+  });
+});
+
+app.get("/weapons/:number", (req, res) => {
+  const number = req.params.number;
+  if (!hasNumber(weapons, number)) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+  res.render("weapon_detail", { weapon: weapons[number], number: number });
+});
+
+app.get("/weapons/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if (!hasNumber(weapons, number)) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+  res.render("weapon_edit", {
+    weapon: weapons[number],
+    action: "/weapons/update/" + number, back: "/weapons/" + number, editing: true
+  });
+});
+
+app.get("/weapons/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if (!hasNumber(weapons, number)) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+  res.render("weapon_delete", { weapon: weapons[number], number: number });
+});
+
+function addWeapon(row) {
+  row.id = nextWeaponId;
+  nextWeaponId += 1;
+  weapons.push(row);
+}
+
+app.post("/weapons", (req, res) => {
+  const row = readWeapon(req.body);
+  if (!row) return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
+  addWeapon(row);
+  res.redirect("/weapons");
+});
+
+app.post("/weapons/update/:number", (req, res) => {
+  const number = req.params.number;
+  if (!checkTarget(weapons, number, req.body.id, res)) return;
+  const row = readWeapon(req.body);
+  if (!row) return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
+  row.id = weapons[number].id;
+  weapons[number] = row;
+  res.redirect("/weapons");
+});
+
+app.post("/weapons/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if (!checkTarget(weapons, number, req.body.id, res)) return;
+  weapons.splice(number, 1);
+  res.redirect("/weapons");
+});
+
+// ゲーム作品の画面
 app.get("/games", (req, res) => {
-  res.render("game_list", { games });
+  res.render("game_list", { games: games });
 });
 
 app.get("/games/create", (req, res) => {
   res.render("game_form", {
     game: { name: "", genre: "", platform: "", description: "" },
-    action: "/games",
-    back: "/games",
-    editing: false
+    action: "/games", back: "/games", editing: false
   });
 });
 
 app.get("/games/:number", (req, res) => {
   const number = req.params.number;
-  const game = games[Number(number)];
-  if (!/^\d+$/.test(number) || !game) {
+  if (!hasNumber(games, number)) {
     return res.status(404).send("指定されたゲーム作品はありません。");
   }
-
-  res.render("game_detail", { game, number });
-});
-
-app.post("/games", (req, res) => {
-  const fields = readGameForm(req.body);
-  if (!fields) {
-    return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
-  }
-
-  games.push({ id: nextGameId, ...fields });
-  nextGameId += 1;
-  res.redirect("/games");
+  res.render("game_detail", { game: games[number], number: number });
 });
 
 app.get("/games/edit/:number", (req, res) => {
   const number = req.params.number;
-  const game = games[Number(number)];
-  if (!/^\d+$/.test(number) || !game) {
+  if (!hasNumber(games, number)) {
     return res.status(404).send("指定されたゲーム作品はありません。");
   }
-
   res.render("game_form", {
-    game,
-    action: "/games/update/" + number,
-    back: "/games/" + number,
-    editing: true
+    game: games[number],
+    action: "/games/update/" + number, back: "/games/" + number, editing: true
   });
-});
-
-app.post("/games/update/:number", (req, res) => {
-  const number = req.params.number;
-  const game = games[Number(number)];
-  if (!/^\d+$/.test(number) || !game) {
-    return res.status(404).send("指定されたゲーム作品はありません。");
-  }
-  if (req.body?.id !== String(game.id)) {
-    return res.status(409).send("一覧が変わりました。一覧を開き直してから編集してください。");
-  }
-
-  const fields = readGameForm(req.body);
-  if (!fields) {
-    return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
-  }
-
-  Object.assign(game, fields);
-  res.redirect("/games");
 });
 
 app.get("/games/delete/:number", (req, res) => {
   const number = req.params.number;
-  const game = games[Number(number)];
-  if (!/^\d+$/.test(number) || !game) {
+  if (!hasNumber(games, number)) {
     return res.status(404).send("指定されたゲーム作品はありません。");
   }
+  res.render("game_delete", { game: games[number], number: number });
+});
 
-  res.render("game_delete", { game, number });
+function addGame(row) {
+  row.id = nextGameId;
+  nextGameId += 1;
+  games.push(row);
+}
+
+app.post("/games", (req, res) => {
+  const row = readGame(req.body);
+  if (!row) return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
+  addGame(row);
+  res.redirect("/games");
+});
+
+app.post("/games/update/:number", (req, res) => {
+  const number = req.params.number;
+  if (!checkTarget(games, number, req.body.id, res)) return;
+  const row = readGame(req.body);
+  if (!row) return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
+  row.id = games[number].id;
+  games[number] = row;
+  res.redirect("/games");
 });
 
 app.post("/games/delete/:number", (req, res) => {
   const number = req.params.number;
-  const game = games[Number(number)];
-  if (!/^\d+$/.test(number) || !game) {
-    return res.status(404).send("指定されたゲーム作品はありません。");
-  }
-  if (req.body?.id !== String(game.id)) {
-    return res.status(409).send("一覧が変わりました。一覧を開き直してから削除してください。");
-  }
-
-  games.splice(Number(number), 1);
+  if (!checkTarget(games, number, req.body.id, res)) return;
+  games.splice(number, 1);
   res.redirect("/games");
 });
 
@@ -477,21 +468,32 @@ app.get("/keiyo2", (req, res) => {
   res.render("keiyo2", { data: station2 });
 });
 
+let nextStationId = station2.length + 1;
+
+function readStation(body) {
+  const code = readText(body.code);
+  const name = readText(body.name);
+  const passengers = readText(body.passengers);
+  const distance = readText(body.distance);
+  if (!code || !name || !passengers || !distance) return null;
+  const people = Number(passengers);
+  const km = Number(distance);
+  if (!(people >= 0 && people < Infinity && Math.floor(people) == people)) return null;
+  if (!(km >= 0 && km < Infinity)) return null;
+  return {
+    code: code, name: name, change: readText(body.change),
+    passengers: people, distance: km
+  };
+}
+
 app.post("/keiyo2_add", (req, res) => {
-  const { code, name, change, passengers, distance } = req.body;
-  if (typeof code !== "string" || !code.trim() ||
-      typeof name !== "string" || !name.trim() ||
-      typeof passengers !== "string" || !passengers.trim() ||
-      typeof distance !== "string" || !distance.trim() ||
-      !Number.isInteger(Number(passengers)) || Number(passengers) < 0 ||
-      !Number.isFinite(Number(distance)) || Number(distance) < 0 ||
-      (change !== undefined && typeof change !== "string")) {
+  const row = readStation(req.body);
+  if (!row) {
     return res.status(400).send("入力内容を確認してください。乗降客数は0以上の整数、距離は0以上の数値です。");
   }
-  station2.push({
-    id: station2.length + 1, code: code.trim(), name: name.trim(),
-    change: change || "", passengers: Number(passengers), distance: Number(distance)
-  });
+  row.id = nextStationId;
+  nextStationId += 1;
+  station2.push(row);
   res.redirect("/keiyo2");
 });
 
@@ -502,7 +504,7 @@ app.get("/keiyo2/create", (req, res) => {
 app.get("/keiyo2/edit/:number", (req, res) => {
   const number = req.params.number;
 
-  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+  if (!hasNumber(station2, number)) {
     return res.status(404).send("指定された駅はありません。");
   }
 
@@ -516,7 +518,7 @@ app.get("/keiyo2/edit/:number", (req, res) => {
 
 app.get("/keiyo2/:number", (req, res) => {
   const number = req.params.number;
-  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+  if (!hasNumber(station2, number)) {
     return res.status(404).send("指定された駅はありません。");
   }
   res.render("keiyo2_detail", {
@@ -527,15 +529,16 @@ app.get("/keiyo2/:number", (req, res) => {
 app.post("/keiyo2/update/:number", (req, res) => {
   const number = req.params.number;
 
-  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+  if (!hasNumber(station2, number)) {
     return res.status(404).send("指定された駅はありません。");
   }
 
-  station2[Number(number)].code = req.body.code;
-  station2[Number(number)].name = req.body.name;
-  station2[Number(number)].change = req.body.change;
-  station2[Number(number)].passengers = Number(req.body.passengers);
-  station2[Number(number)].distance = Number(req.body.distance);
+  const row = readStation(req.body);
+  if (!row) {
+    return res.status(400).send("入力内容を確認してください。乗降客数は0以上の整数、距離は0以上の数値です。");
+  }
+  row.id = station2[number].id;
+  station2[number] = row;
 
   res.redirect("/keiyo2");
 });
@@ -543,7 +546,7 @@ app.post("/keiyo2/update/:number", (req, res) => {
 app.get("/keiyo2/delete/:number", (req, res) => {
   const number = req.params.number;
 
-  if (!/^\d+$/.test(number) || !station2[Number(number)]) {
+  if (!hasNumber(station2, number)) {
     return res.status(404).send("指定された駅はありません。");
   }
 
@@ -551,3 +554,5 @@ app.get("/keiyo2/delete/:number", (req, res) => {
 
   res.redirect("/keiyo2");
 });
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));

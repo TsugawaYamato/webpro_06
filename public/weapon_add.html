@@ -9,15 +9,15 @@
   <form action="/weapons" method="POST">
     <p><label for="name">武器種名</label>
       <input type="text" id="name" name="name" required></p>
-    <p><label for="category">分類</label>
-      <select id="category" name="category" required>
-        <option value="">分類を選択</option>
-        <option value="近接">近接</option>
-        <option value="遠距離">遠距離</option>
-      </select></p>
+    <p>分類
+      <input type="radio" name="category" id="melee" value="近接" required>
+      <label for="melee">近接</label>
+      <input type="radio" name="category" id="ranged" value="遠距離" required>
+      <label for="ranged">遠距離</label>
+    </p>
     <p><label for="description">特徴</label>
-      <textarea id="description" name="description" required></textarea></p>
-    <p><button type="submit">登録</button></p>
+      <input type="text" id="description" name="description" required></p>
+      <input type="submit" value="登録">
   </form>
   <p><a href="/weapons">一覧に戻る</a></p>
 </body>

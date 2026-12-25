@@ -2,18 +2,16 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>モンスターを追加する</title>
+  <title>看板モンスターを追加する</title>
 </head>
 <body>
-  <h2>モンスターを追加する</h2>
+  <h2>看板モンスターを追加する</h2>
   <form action="/monsters" method="POST">
-    <label for="code">作品名</label>
-    <input type="text" name="code" id="code" required>
-
-    <label for="name">モンスター名</label>
-    <input type="text" name="name" id="name" required>
-
-    <input type="submit" value="登録">
+    <p><label for="code">作品名（略称）</label>
+      <input type="text" id="code" name="code" required></p>
+    <p><label for="name">看板モンスター名</label>
+      <input type="text" id="name" name="name" required></p>
+      <input type="submit" value="登録">
   </form>
   <p><a href="/monsters">一覧に戻る</a></p>
 </body>

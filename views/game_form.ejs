@@ -2,10 +2,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title><%= editing ? "ゲーム作品を編集する" : "ゲーム作品を追加する" %></title>
+  <title>ゲーム作品の登録・編集</title>
 </head>
 <body>
-  <h2><%= editing ? game.name + "の編集" : "ゲーム作品を追加する" %></h2>
+  <% if (editing) { %>
+    <h2><%= game.name %>の編集</h2>
+  <% } else { %>
+    <h2>ゲーム作品を追加する</h2>
+  <% } %>
   <form action="<%= action %>" method="POST">
     <% if (editing) { %>
       <input type="hidden" name="id" value="<%= game.id %>">
@@ -17,9 +21,17 @@
     <p><label for="platform">対応機種</label>
       <input type="text" id="platform" name="platform" value="<%= game.platform %>" required></p>
     <p><label for="description">概要</label>
-      <textarea id="description" name="description" required><%= game.description %></textarea></p>
-    <p><button type="submit"><%= editing ? "更新" : "登録" %></button></p>
+      <input type="text" id="description" name="description" value="<%= game.description %>" required></p>
+    <% if (editing) { %>
+      <input type="submit" value="更新">
+    <% } else { %>
+      <input type="submit" value="登録">
+    <% } %>
   </form>
-  <p><a href="<%= back %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a></p>
+  <% if (editing) { %>
+    <p><a href="<%= back %>">詳細に戻る</a></p>
+  <% } else { %>
+    <p><a href="<%= back %>">一覧に戻る</a></p>
+  <% } %>
 </body>
 </html>
