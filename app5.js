@@ -173,15 +173,9 @@ let nextMonsterId = mh.length + 1;
 let nextWeaponId = weapons.length + 1;
 let nextGameId = games.length + 1;
 
-// フォームの値は1つの文字列だけ受け付ける．
-function singleText(value) {
-  if (!value || !value.length) return false;
-  return value === "" + value;
-}
-
 // URLの位置とフォームのIDには，0または先頭が0でない整数を使う．
 function validNumber(text) {
-  if (!singleText(text)) return false;
+  if (!text || !text.length) return false;
   if (text.length > 1 && text[0] == "0") return false;
   for (let c of text) {
     if (c < "0" || c > "9") return false;
@@ -195,7 +189,7 @@ function hasNumber(rows, number) {
 
 // 前後の空白だけを除き，作品名の途中にある空白は残す．
 function readText(value) {
-  if (!singleText(value)) return "";
+  if (!value || !value.length) return "";
   let text = "";
   let spaces = "";
   for (let c of value) {
