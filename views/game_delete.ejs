@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ゲーム作品の削除確認</title>
+</head>
+<body>
+  <h2>ゲーム作品の削除確認</h2>
+  <p>「<%= game.name %>」を削除しますか？</p>
+  <form action="/games/delete/<%= number %>" method="POST">
+    <input type="hidden" name="id" value="<%= game.id %>">
+    <button type="submit">削除する</button>
+  </form>
+  <p><a href="/games/<%= number %>">キャンセルして詳細に戻る</a></p>
+</body>
+</html>

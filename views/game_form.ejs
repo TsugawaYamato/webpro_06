@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= editing ? "ゲーム作品を編集する" : "ゲーム作品を追加する" %></title>
+</head>
+<body>
+  <h2><%= editing ? game.name + "の編集" : "ゲーム作品を追加する" %></h2>
+  <form action="<%= action %>" method="POST">
+    <% if (editing) { %>
+      <input type="hidden" name="id" value="<%= game.id %>">
+    <% } %>
+    <p><label for="name">作品名</label>
+      <input type="text" id="name" name="name" value="<%= game.name %>" required></p>
+    <p><label for="genre">ジャンル</label>
+      <input type="text" id="genre" name="genre" value="<%= game.genre %>" required></p>
+    <p><label for="platform">対応機種</label>
+      <input type="text" id="platform" name="platform" value="<%= game.platform %>" required></p>
+    <p><label for="description">概要</label>
+      <textarea id="description" name="description" required><%= game.description %></textarea></p>
+    <p><button type="submit"><%= editing ? "更新" : "登録" %></button></p>
+  </form>
+  <p><a href="<%= back %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a></p>
+</body>
+</html>

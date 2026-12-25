@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= game.name %>の詳細</title>
+</head>
+<body>
+  <h2><%= game.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><th>ID</th><td><%= game.id %></td></tr>
+    <tr><th>作品名</th><td><%= game.name %></td></tr>
+    <tr><th>ジャンル</th><td><%= game.genre %></td></tr>
+    <tr><th>対応機種</th><td><%= game.platform %></td></tr>
+    <tr><th>概要</th><td><%= game.description %></td></tr>
+  </table>
+  <p><a href="/games/edit/<%= number %>">編集する</a></p>
+  <p><a href="/games/delete/<%= number %>">削除する</a></p>
+  <p><a href="/games">一覧に戻る</a></p>
+</body>
+</html>

@@ -314,6 +314,140 @@ app.post("/weapons/delete/:number", (req, res) => {
   res.redirect("/weapons");
 });
 
+const games = [
+  {
+    id: 1,
+    name: "モンスターハンター：ワールド",
+    genre: "ハンティングアクション",
+    platform: "PS4、Xbox One（海外版）、PC",
+    description: "新大陸の調査団に加わり、各地の生態系を調べながら大型モンスターを狩猟する。"
+  },
+  {
+    id: 2,
+    name: "モンスターハンターライズ",
+    genre: "ハンティングアクション",
+    platform: "Nintendo Switch、PS4、PS5、Xbox One、Xbox Series X/S、PC",
+    description: "カムラの里を拠点に、翔蟲を使って高低差のある地形を移動しながら狩猟する。"
+  },
+  {
+    id: 3,
+    name: "モンスターハンターワイルズ",
+    genre: "ハンティングアクション",
+    platform: "PS5、Xbox Series X/S、PC、Nintendo Switch 2",
+    description: "禁足地を調査し、天候や環境の変化に合わせてモンスターを追う。"
+  }
+];
+
+let nextGameId = Math.max(0, ...games.map(game => game.id)) + 1;
+
+function readGameForm(body) {
+  const { name, genre, platform, description } = body || {};
+  if (![name, genre, platform, description].every(value =>
+    typeof value === "string" && value.trim()
+  )) {
+    return null;
+  }
+
+  return {
+    name: name.trim(),
+    genre: genre.trim(),
+    platform: platform.trim(),
+    description: description.trim()
+  };
+}
+
+app.get("/games", (req, res) => {
+  res.render("game_list", { games });
+});
+
+app.get("/games/create", (req, res) => {
+  res.render("game_form", {
+    game: { name: "", genre: "", platform: "", description: "" },
+    action: "/games",
+    back: "/games",
+    editing: false
+  });
+});
+
+app.get("/games/:number", (req, res) => {
+  const number = req.params.number;
+  const game = games[Number(number)];
+  if (!/^\d+$/.test(number) || !game) {
+    return res.status(404).send("指定されたゲーム作品はありません。");
+  }
+
+  res.render("game_detail", { game, number });
+});
+
+app.post("/games", (req, res) => {
+  const fields = readGameForm(req.body);
+  if (!fields) {
+    return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
+  }
+
+  games.push({ id: nextGameId, ...fields });
+  nextGameId += 1;
+  res.redirect("/games");
+});
+
+app.get("/games/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const game = games[Number(number)];
+  if (!/^\d+$/.test(number) || !game) {
+    return res.status(404).send("指定されたゲーム作品はありません。");
+  }
+
+  res.render("game_form", {
+    game,
+    action: "/games/update/" + number,
+    back: "/games/" + number,
+    editing: true
+  });
+});
+
+app.post("/games/update/:number", (req, res) => {
+  const number = req.params.number;
+  const game = games[Number(number)];
+  if (!/^\d+$/.test(number) || !game) {
+    return res.status(404).send("指定されたゲーム作品はありません。");
+  }
+  if (req.body?.id !== String(game.id)) {
+    return res.status(409).send("一覧が変わりました。一覧を開き直してから編集してください。");
+  }
+
+  const fields = readGameForm(req.body);
+  if (!fields) {
+    return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
+  }
+
+  Object.assign(game, fields);
+  res.redirect("/games");
+});
+
+app.get("/games/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const game = games[Number(number)];
+  if (!/^\d+$/.test(number) || !game) {
+    return res.status(404).send("指定されたゲーム作品はありません。");
+  }
+
+  res.render("game_delete", { game, number });
+});
+
+app.post("/games/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const game = games[Number(number)];
+  if (!/^\d+$/.test(number) || !game) {
+    return res.status(404).send("指定されたゲーム作品はありません。");
+  }
+  if (req.body?.id !== String(game.id)) {
+    return res.status(409).send("一覧が変わりました。一覧を開き直してから削除してください。");
+  }
+
+  games.splice(Number(number), 1);
+  res.redirect("/games");
+});
+
 let station2 = [
   { id: 1, code: "JE01", name: "東京駅", change: "総武本線，中央線，etc", passengers: 403831, distance: 0 },
   { id: 2, code: "JE02", name: "八丁堀駅", change: "日比谷線", passengers: 31071, distance: 1.2 },

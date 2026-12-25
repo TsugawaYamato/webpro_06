@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ゲーム作品一覧</title>
+</head>
+<body>
+  <h2>ゲーム作品一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>作品名</th><th>ジャンル</th><th>対応機種</th></tr>
+    <% for (const [number, game] of games.entries()) { %>
+      <tr>
+        <td><%= game.id %></td>
+        <td><a href="/games/<%= number %>"><%= game.name %></a></td>
+        <td><%= game.genre %></td>
+        <td><%= game.platform %></td>
+      </tr>
+    <% } %>
+  </table>
+  <p><a href="/games/create">ゲーム作品を追加する</a></p>
+</body>
+</html>
