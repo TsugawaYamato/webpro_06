@@ -235,26 +235,58 @@ app.get("/weapons/:number", (req, res) => {
     return res.status(404).send("指定された武器種はありません。");
   }
 
-  res.render("weapon_detail", { weapon });
+  res.render("weapon_detail", { weapon, number });
 });
+
+app.get("/weapons/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const weapon = weapons[Number(number)];
+  if (!/^\d+$/.test(number) || !weapon) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+
+  res.render("weapon_edit", { weapon, number });
+});
+
+function readWeaponForm(body) {
+  const { name, category, description } = body || {};
+  if (typeof name !== "string" || !name.trim() ||
+      (category !== "近接" && category !== "遠距離") ||
+      typeof description !== "string" || !description.trim()) {
+    return null;
+  }
+
+  return { name: name.trim(), category, description: description.trim() };
+}
 
 let nextWeaponId = Math.max(0, ...weapons.map(weapon => weapon.id)) + 1;
 
 app.post("/weapons", (req, res) => {
-  const { name, category, description } = req.body || {};
-  if (typeof name !== "string" || !name.trim() ||
-      (category !== "近接" && category !== "遠距離") ||
-      typeof description !== "string" || !description.trim()) {
+  const fields = readWeaponForm(req.body);
+  if (!fields) {
     return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
   }
 
-  weapons.push({
-    id: nextWeaponId,
-    name: name.trim(),
-    category,
-    description: description.trim()
-  });
+  weapons.push({ id: nextWeaponId, ...fields });
   nextWeaponId += 1;
+  res.redirect("/weapons");
+});
+
+app.post("/weapons/update/:number", (req, res) => {
+  const number = req.params.number;
+  const weapon = weapons[Number(number)];
+  if (!/^\d+$/.test(number) || !weapon) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+
+  const fields = readWeaponForm(req.body);
+  if (!fields) {
+    return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
+  }
+
+  weapon.name = fields.name;
+  weapon.category = fields.category;
+  weapon.description = fields.description;
   res.redirect("/weapons");
 });
 

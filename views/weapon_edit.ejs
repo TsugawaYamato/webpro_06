@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= weapon.name %>の編集</title>
+</head>
+<body>
+  <h2><%= weapon.name %>の編集</h2>
+  <form action="/weapons/update/<%= number %>" method="POST">
+    <p><label for="name">武器種名</label>
+      <input type="text" id="name" name="name" value="<%= weapon.name %>" required></p>
+    <p><label for="category">分類</label>
+      <select id="category" name="category" required>
+        <option value="近接"<% if (weapon.category === "近接") { %> selected<% } %>>近接</option>
+        <option value="遠距離"<% if (weapon.category === "遠距離") { %> selected<% } %>>遠距離</option>
+      </select></p>
+    <p><label for="description">特徴</label>
+      <textarea id="description" name="description" required><%= weapon.description %></textarea></p>
+    <p><button type="submit">更新</button></p>
+  </form>
+  <p><a href="/weapons/<%= number %>">詳細に戻る</a></p>
+</body>
+</html>
