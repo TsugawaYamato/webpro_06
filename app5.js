@@ -120,6 +120,10 @@ app.get(["/MHmain", "/monsters"], (req, res) => {
   res.render("MH", { data: mh });
 });
 
+app.get(["/MHmain_form", "/monsters/create"], (req, res) => {
+  res.sendFile(__dirname + "/public/MHmain_add.html");
+});
+
 app.get("/monsters/:number", (req, res) => {
   const number = req.params.number;
   if (!/^\d+$/.test(number) || !mh[Number(number)]) {
@@ -130,20 +134,21 @@ app.get("/monsters/:number", (req, res) => {
 });
 
 app.get("/MHmain_add", (req, res) => {
-  let id = req.query.id;
-  let code = req.query.code;
-  let name = req.query.name;
-
-  let newdata = { id: id, code: code, name: name };
-  mh.push(newdata);
-
-  
-  res.render("MH", { data: mh });
-
+  res.redirect("/monsters/create");
 });
 
-app.get("/MHmain_form", (req, res) => {
-  res.sendFile(__dirname + "/public/MHmain_add.html");
+let nextMonsterId = Math.max(0, ...mh.map(monster => monster.id)) + 1;
+
+app.post("/monsters", (req, res) => {
+  const { code, name } = req.body || {};
+  if (typeof code !== "string" || !code.trim() ||
+      typeof name !== "string" || !name.trim()) {
+    return res.status(400).send("作品名とモンスター名を入力してください。");
+  }
+
+  mh.push({ id: nextMonsterId, code: code.trim(), name: name.trim() });
+  nextMonsterId += 1;
+  res.redirect("/monsters");
 });
 
 let station2 = [

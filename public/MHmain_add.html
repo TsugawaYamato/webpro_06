@@ -5,10 +5,8 @@
   <title>モンスターを追加する</title>
 </head>
 <body>
-  <form action="/MHmain_add">
-    <label for="id">ID</label>
-    <input type="number" name="id" id="id" required>
-
+  <h2>モンスターを追加する</h2>
+  <form action="/monsters" method="POST">
     <label for="code">作品名</label>
     <input type="text" name="code" id="code" required>
 
@@ -17,5 +15,6 @@
 
     <input type="submit" value="登録">
   </form>
+  <p><a href="/monsters">一覧に戻る</a></p>
 </body>
 </html>
