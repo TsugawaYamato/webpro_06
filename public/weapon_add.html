@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>武器種を追加する</title>
+</head>
+<body>
+  <h2>武器種を追加する</h2>
+  <form action="/weapons" method="POST">
+    <p><label for="name">武器種名</label>
+      <input type="text" id="name" name="name" required></p>
+    <p><label for="category">分類</label>
+      <select id="category" name="category" required>
+        <option value="">分類を選択</option>
+        <option value="近接">近接</option>
+        <option value="遠距離">遠距離</option>
+      </select></p>
+    <p><label for="description">特徴</label>
+      <textarea id="description" name="description" required></textarea></p>
+    <p><button type="submit">登録</button></p>
+  </form>
+  <p><a href="/weapons">一覧に戻る</a></p>
+</body>
+</html>

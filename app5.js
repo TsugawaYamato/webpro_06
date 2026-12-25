@@ -224,6 +224,10 @@ app.get("/weapons", (req, res) => {
   res.render("weapon_list", { weapons });
 });
 
+app.get("/weapons/create", (req, res) => {
+  res.sendFile(__dirname + "/public/weapon_add.html");
+});
+
 app.get("/weapons/:number", (req, res) => {
   const number = req.params.number;
   const weapon = weapons[Number(number)];
@@ -232,6 +236,26 @@ app.get("/weapons/:number", (req, res) => {
   }
 
   res.render("weapon_detail", { weapon });
+});
+
+let nextWeaponId = Math.max(0, ...weapons.map(weapon => weapon.id)) + 1;
+
+app.post("/weapons", (req, res) => {
+  const { name, category, description } = req.body || {};
+  if (typeof name !== "string" || !name.trim() ||
+      (category !== "近接" && category !== "遠距離") ||
+      typeof description !== "string" || !description.trim()) {
+    return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
+  }
+
+  weapons.push({
+    id: nextWeaponId,
+    name: name.trim(),
+    category,
+    description: description.trim()
+  });
+  nextWeaponId += 1;
+  res.redirect("/weapons");
 });
 
 let station2 = [
