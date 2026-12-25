@@ -2,32 +2,18 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>看板モンスターの登録・編集</title>
+  <title><%= heading %></title>
 </head>
 <body>
-  <% if (editing) { %>
-    <h2><%= monster.name %>の編集</h2>
-  <% } else { %>
-    <h2>看板モンスターを追加する</h2>
-  <% } %>
+  <h2><%= heading %></h2>
   <form action="<%= action %>" method="POST">
-    <% if (editing) { %>
-      <input type="hidden" name="id" value="<%= monster.id %>">
-    <% } %>
+    <input type="hidden" name="id" value="<%= monster.id %>">
     <p><label for="code">作品名（略称）</label>
       <input type="text" id="code" name="code" value="<%= monster.code %>" required></p>
     <p><label for="name">看板モンスター名</label>
       <input type="text" id="name" name="name" value="<%= monster.name %>" required></p>
-    <% if (editing) { %>
-      <input type="submit" value="更新">
-    <% } else { %>
-      <input type="submit" value="登録">
-    <% } %>
+    <input type="submit" value="<%= button %>">
   </form>
-  <% if (editing) { %>
-    <p><a href="<%= back %>">詳細に戻る</a></p>
-  <% } else { %>
-    <p><a href="<%= back %>">一覧に戻る</a></p>
-  <% } %>
+  <p><a href="<%= back %>"><%= backText %></a></p>
 </body>
 </html>

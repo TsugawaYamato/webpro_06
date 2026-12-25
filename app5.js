@@ -5,7 +5,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
@@ -173,20 +173,26 @@ let nextMonsterId = mh.length + 1;
 let nextWeaponId = weapons.length + 1;
 let nextGameId = games.length + 1;
 
-// 第9回の画面では0から始まる配列の位置を使う。
-function hasNumber(rows, number) {
-  const n = Number(number);
-  return number == "" + n && n >= 0 && n < rows.length && Math.floor(n) == n;
+// URLの位置とフォームのIDには，0または先頭が0でない整数を使う．
+function validNumber(text) {
+  if (typeof text != "string" || text == "") return false;
+  if (text.length > 1 && text[0] == "0") return false;
+  for (let c of text) {
+    if (c < "0" || c > "9") return false;
+  }
+  return true;
 }
 
-// 前後の空白を除き、途中にある空白は残す。
-// 同じ入力欄が複数回送られたときは配列になるので受け付けない。
+function hasNumber(rows, number) {
+  return validNumber(number) && Number(number) < rows.length;
+}
+
+// 前後の空白だけを除き，作品名の途中にある空白は残す．
 function readText(value) {
-  if (!value || value.push || !value.length || !value[0]) return "";
+  if (typeof value != "string") return "";
   let text = "";
   let spaces = "";
-  for (let i = 0; i < value.length; i++) {
-    const c = value[i];
+  for (let c of value) {
     if (c == " " || c == "　" || c == "\t" || c == "\n" || c == "\r") {
       if (text != "") spaces += c;
     } else {
@@ -203,7 +209,7 @@ function checkTarget(rows, number, id, res) {
     res.status(404).send("指定されたデータはありません。");
     return false;
   }
-  if (readText(id) != "" + rows[number].id) {
+  if (!validNumber(id) || Number(id) != rows[number].id) {
     res.status(409).send("一覧が変わりました。一覧を開き直してください。");
     return false;
   }
@@ -254,8 +260,9 @@ app.get("/monsters", (req, res) => {
 
 app.get("/monsters/create", (req, res) => {
   res.render("monster_edit", {
-    monster: { code: "", name: "" },
-    action: "/monsters", back: "/monsters", editing: false
+    monster: { id: "", code: "", name: "" },
+    heading: "看板モンスターを追加する", action: "/monsters", button: "登録",
+    back: "/monsters", backText: "一覧に戻る"
   });
 });
 
@@ -274,7 +281,8 @@ app.get("/monsters/edit/:number", (req, res) => {
   }
   res.render("monster_edit", {
     monster: mh[number],
-    action: "/monsters/update/" + number, back: "/monsters/" + number, editing: true
+    heading: mh[number].name + "の編集", action: "/monsters/update/" + number, button: "更新",
+    back: "/monsters/" + number, backText: "詳細に戻る"
   });
 });
 
@@ -286,16 +294,12 @@ app.get("/monsters/delete/:number", (req, res) => {
   res.render("monster_delete", { monster: mh[number], number: number });
 });
 
-function addMonster(row) {
-  row.id = nextMonsterId;
-  nextMonsterId += 1;
-  mh.push(row);
-}
-
 app.post("/monsters", (req, res) => {
   const row = readMonster(req.body);
   if (!row) return res.status(400).send("作品名と看板モンスター名を入力してください。");
-  addMonster(row);
+  row.id = nextMonsterId;
+  nextMonsterId += 1;
+  mh.push(row);
   res.redirect("/monsters");
 });
 
@@ -323,8 +327,10 @@ app.get("/weapons", (req, res) => {
 
 app.get("/weapons/create", (req, res) => {
   res.render("weapon_edit", {
-    weapon: { name: "", category: "", description: "" },
-    action: "/weapons", back: "/weapons", editing: false
+    weapon: { id: "", name: "", category: "", description: "" },
+    heading: "武器種を追加する", action: "/weapons", button: "登録",
+    back: "/weapons", backText: "一覧に戻る",
+    melee: "", ranged: ""
   });
 });
 
@@ -341,9 +347,15 @@ app.get("/weapons/edit/:number", (req, res) => {
   if (!hasNumber(weapons, number)) {
     return res.status(404).send("指定された武器種はありません。");
   }
+  let melee = "";
+  let ranged = "";
+  if (weapons[number].category == "近接") melee = "checked";
+  else ranged = "checked";
   res.render("weapon_edit", {
     weapon: weapons[number],
-    action: "/weapons/update/" + number, back: "/weapons/" + number, editing: true
+    heading: weapons[number].name + "の編集", action: "/weapons/update/" + number, button: "更新",
+    back: "/weapons/" + number, backText: "詳細に戻る",
+    melee: melee, ranged: ranged
   });
 });
 
@@ -355,16 +367,12 @@ app.get("/weapons/delete/:number", (req, res) => {
   res.render("weapon_delete", { weapon: weapons[number], number: number });
 });
 
-function addWeapon(row) {
-  row.id = nextWeaponId;
-  nextWeaponId += 1;
-  weapons.push(row);
-}
-
 app.post("/weapons", (req, res) => {
   const row = readWeapon(req.body);
   if (!row) return res.status(400).send("武器種名と特徴を入力し、分類を選んでください。");
-  addWeapon(row);
+  row.id = nextWeaponId;
+  nextWeaponId += 1;
+  weapons.push(row);
   res.redirect("/weapons");
 });
 
@@ -392,8 +400,9 @@ app.get("/games", (req, res) => {
 
 app.get("/games/create", (req, res) => {
   res.render("game_form", {
-    game: { name: "", genre: "", platform: "", description: "" },
-    action: "/games", back: "/games", editing: false
+    game: { id: "", name: "", genre: "", platform: "", description: "" },
+    heading: "ゲーム作品を追加する", action: "/games", button: "登録",
+    back: "/games", backText: "一覧に戻る"
   });
 });
 
@@ -412,7 +421,8 @@ app.get("/games/edit/:number", (req, res) => {
   }
   res.render("game_form", {
     game: games[number],
-    action: "/games/update/" + number, back: "/games/" + number, editing: true
+    heading: games[number].name + "の編集", action: "/games/update/" + number, button: "更新",
+    back: "/games/" + number, backText: "詳細に戻る"
   });
 });
 
@@ -424,16 +434,12 @@ app.get("/games/delete/:number", (req, res) => {
   res.render("game_delete", { game: games[number], number: number });
 });
 
-function addGame(row) {
-  row.id = nextGameId;
-  nextGameId += 1;
-  games.push(row);
-}
-
 app.post("/games", (req, res) => {
   const row = readGame(req.body);
   if (!row) return res.status(400).send("作品名・ジャンル・対応機種・概要を入力してください。");
-  addGame(row);
+  row.id = nextGameId;
+  nextGameId += 1;
+  games.push(row);
   res.redirect("/games");
 });
 

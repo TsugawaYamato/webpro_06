@@ -37,7 +37,7 @@ flowchart TD
 | GET | `/weapons/:number` | 指定した1件の全項目を表示する |
 | GET | `/weapons/create` | 空の登録フォームを表示する |
 | POST | `/weapons` | 新しいIDを付けて配列の末尾に追加し，一覧に戻る |
-| GET | `/weapons/edit/:number` | 現在の値を編集フォームに表示する |
+| GET | `/weapons/edit/:number` | 現在の値を表示し，分類のラジオボタンに `checked` を付けて選択を維持する |
 | POST | `/weapons/update/:number` | IDを保持して内容を更新し，一覧に戻る |
 | GET | `/weapons/delete/:number` | 削除する武器種名と分類を表示する |
 | POST | `/weapons/delete/:number` | 指定した1件を削除し，一覧に戻る |
