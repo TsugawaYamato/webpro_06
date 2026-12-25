@@ -10,12 +10,8 @@
     <input type="hidden" name="id" value="<%= weapon.id %>">
     <p><label for="name">武器種名</label>
       <input type="text" id="name" name="name" value="<%= weapon.name %>" required></p>
-    <p>分類
-      <input type="radio" name="category" id="melee" value="近接" <%= melee %> required>
-      <label for="melee">近接</label>
-      <input type="radio" name="category" id="ranged" value="遠距離" <%= ranged %> required>
-      <label for="ranged">遠距離</label>
-    </p>
+    <p><label for="category">分類（近接・遠距離のいずれか）</label>
+      <input type="text" id="category" name="category" value="<%= weapon.category %>" required></p>
     <p><label for="description">特徴</label>
       <input type="text" id="description" name="description" value="<%= weapon.description %>" required></p>
     <input type="submit" value="<%= button %>">
