@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= monster.name %>の詳細</title>
+</head>
+<body>
+  <h2><%= monster.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><th>ID</th><td><%= monster.id %></td></tr>
+    <tr><th>作品名</th><td><%= monster.code %></td></tr>
+    <tr><th>モンスター名</th><td><%= monster.name %></td></tr>
+  </table>
+  <p><a href="/monsters">一覧に戻る</a></p>
+</body>
+</html>

@@ -116,8 +116,17 @@ let mh = [
   { id: 18, code: "MHWILDS", name: "アルシュベルド" }
 ];
 
-app.get("/MHmain", (req, res) => {
+app.get(["/MHmain", "/monsters"], (req, res) => {
   res.render("MH", { data: mh });
+});
+
+app.get("/monsters/:number", (req, res) => {
+  const number = req.params.number;
+  if (!/^\d+$/.test(number) || !mh[Number(number)]) {
+    return res.status(404).send("指定されたモンスターはありません。");
+  }
+
+  res.render("monster_detail", { monster: mh[Number(number)] });
 });
 
 app.get("/MHmain_add", (req, res) => {
