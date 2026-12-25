@@ -290,6 +290,30 @@ app.post("/weapons/update/:number", (req, res) => {
   res.redirect("/weapons");
 });
 
+app.get("/weapons/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const weapon = weapons[Number(number)];
+  if (!/^\d+$/.test(number) || !weapon) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+
+  res.render("weapon_delete", { weapon, number });
+});
+
+app.post("/weapons/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const weapon = weapons[Number(number)];
+  if (!/^\d+$/.test(number) || !weapon) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+  if (req.body?.id !== String(weapon.id)) {
+    return res.status(409).send("一覧が変わりました。一覧を開き直してから削除してください。");
+  }
+
+  weapons.splice(Number(number), 1);
+  res.redirect("/weapons");
+});
+
 let station2 = [
   { id: 1, code: "JE01", name: "東京駅", change: "総武本線，中央線，etc", passengers: 403831, distance: 0 },
   { id: 2, code: "JE02", name: "八丁堀駅", change: "日比谷線", passengers: 31071, distance: 1.2 },
