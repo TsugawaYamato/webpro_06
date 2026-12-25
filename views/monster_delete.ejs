@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>モンスターの削除確認</title>
+</head>
+<body>
+  <h2>モンスターの削除確認</h2>
+  <p><%= monster.code %>の「<%= monster.name %>」を削除しますか？</p>
+  <form action="/monsters/delete/<%= number %>" method="POST">
+    <input type="hidden" name="id" value="<%= monster.id %>">
+    <button type="submit">削除する</button>
+  </form>
+  <p><a href="/monsters/<%= number %>">キャンセルして詳細に戻る</a></p>
+</body>
+</html>

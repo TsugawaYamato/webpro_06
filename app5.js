@@ -161,6 +161,30 @@ app.post("/monsters/update/:number", (req, res) => {
   res.redirect("/monsters");
 });
 
+app.get("/monsters/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const monster = mh[Number(number)];
+  if (!/^\d+$/.test(number) || !monster) {
+    return res.status(404).send("指定されたモンスターはありません。");
+  }
+
+  res.render("monster_delete", { monster, number });
+});
+
+app.post("/monsters/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const monster = mh[Number(number)];
+  if (!/^\d+$/.test(number) || !monster) {
+    return res.status(404).send("指定されたモンスターはありません。");
+  }
+  if (req.body?.id !== String(monster.id)) {
+    return res.status(409).send("一覧が変わりました。一覧を開き直してから削除してください。");
+  }
+
+  mh.splice(Number(number), 1);
+  res.redirect("/monsters");
+});
+
 app.get("/MHmain_add", (req, res) => {
   res.redirect("/monsters/create");
 });
