@@ -208,7 +208,16 @@ const weapons = [
   { id: 2, name: "双剣", category: "近接", description: "二本の剣で連続攻撃を繰り出す武器。" },
   { id: 3, name: "スラッシュアックス", category: "近接", description: "斧と剣の形態を切り替えて戦う武器。" },
   { id: 4, name: "弓", category: "遠距離", description: "矢を放ち、相手との距離を調整しながら戦う武器。" },
-  { id: 5, name: "ライトボウガン", category: "遠距離", description: "弾を使い分けて離れた位置から攻撃する武器。" }
+  { id: 5, name: "ライトボウガン", category: "遠距離", description: "弾を使い分けて離れた位置から攻撃する武器。" },
+  { id: 6, name: "太刀", category: "近接", description: "連続斬りで練気を高め、相手の攻撃に合わせて反撃を狙う武器。" },
+  { id: 7, name: "片手剣", category: "近接", description: "小回りの利く剣で攻めながら、盾で防御や打撃もできる武器。" },
+  { id: 8, name: "ハンマー", category: "近接", description: "溜めた一撃を頭に当てて、モンスターの気絶を狙う打撃武器。" },
+  { id: 9, name: "狩猟笛", category: "近接", description: "打撃と演奏を組み合わせ、自分や仲間を強化できる武器。" },
+  { id: 10, name: "ランス", category: "近接", description: "大きな盾で攻撃を受け止めながら、槍の突きで反撃する武器。" },
+  { id: 11, name: "ガンランス", category: "近接", description: "盾を備えた槍で、突き攻撃と近距離の砲撃を組み合わせる武器。" },
+  { id: 12, name: "チャージアックス", category: "近接", description: "剣でためたエネルギーをビンに移し、斧で強力な攻撃を繰り出す武器。" },
+  { id: 13, name: "操虫棍", category: "近接", description: "猟虫でエキスを集めて自分を強化し、跳躍からも攻撃できる武器。" },
+  { id: 14, name: "ヘビィボウガン", category: "遠距離", description: "動きは重いが、離れた位置から威力の高い射撃を狙える武器。" }
 ];
 
 app.get("/weapons", (req, res) => {
