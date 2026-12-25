@@ -130,7 +130,35 @@ app.get("/monsters/:number", (req, res) => {
     return res.status(404).send("指定されたモンスターはありません。");
   }
 
-  res.render("monster_detail", { monster: mh[Number(number)] });
+  res.render("monster_detail", { monster: mh[Number(number)], number });
+});
+
+app.get("/monsters/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const monster = mh[Number(number)];
+  if (!/^\d+$/.test(number) || !monster) {
+    return res.status(404).send("指定されたモンスターはありません。");
+  }
+
+  res.render("monster_edit", { monster, number });
+});
+
+app.post("/monsters/update/:number", (req, res) => {
+  const number = req.params.number;
+  const monster = mh[Number(number)];
+  if (!/^\d+$/.test(number) || !monster) {
+    return res.status(404).send("指定されたモンスターはありません。");
+  }
+
+  const { code, name } = req.body || {};
+  if (typeof code !== "string" || !code.trim() ||
+      typeof name !== "string" || !name.trim()) {
+    return res.status(400).send("作品名とモンスター名を入力してください。");
+  }
+
+  monster.code = code.trim();
+  monster.name = name.trim();
+  res.redirect("/monsters");
 });
 
 app.get("/MHmain_add", (req, res) => {

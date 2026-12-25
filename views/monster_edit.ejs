@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= monster.name %>の編集</title>
+</head>
+<body>
+  <h2><%= monster.name %>の編集</h2>
+  <form action="/monsters/update/<%= number %>" method="POST">
+    <p><label for="code">作品名</label>
+      <input type="text" id="code" name="code" value="<%= monster.code %>" required></p>
+    <p><label for="name">モンスター名</label>
+      <input type="text" id="name" name="name" value="<%= monster.name %>" required></p>
+    <p><button type="submit">更新</button></p>
+  </form>
+  <p><a href="/monsters/<%= number %>">詳細に戻る</a></p>
+</body>
+</html>
