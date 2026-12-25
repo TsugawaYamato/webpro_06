@@ -335,7 +335,22 @@ const games = [
     genre: "ハンティングアクション",
     platform: "PS5、Xbox Series X/S、PC、Nintendo Switch 2",
     description: "禁足地を調査し、天候や環境の変化に合わせてモンスターを追う。"
-  }
+  },
+  { id: 4, name: "モンスターハンター", genre: "ハンティングアクション", platform: "PS2", description: "ココット村を拠点に狩りへ出かけるシリーズ第1作。オンラインでは仲間と協力して狩猟できた。" },
+  { id: 5, name: "モンスターハンターG", genre: "ハンティングアクション", platform: "PS2、Wii", description: "初代をもとに、G級クエストや通常種と異なるモンスターを加えた作品。" },
+  { id: 6, name: "モンスターハンターポータブル", genre: "ハンティングアクション", platform: "PSP", description: "携帯機で狩猟できる最初のシリーズ作品。近くにいるプレイヤーと通信して狩りに出られる。" },
+  { id: 7, name: "モンスターハンター2（ドス）", genre: "ハンティングアクション", platform: "PS2", description: "ジャンボ村を拠点に狩猟する作品。季節や昼夜によって、フィールドの環境や出会うモンスターが変化する。" },
+  { id: 8, name: "モンスターハンターポータブル 2nd", genre: "ハンティングアクション", platform: "PSP", description: "雪に囲まれたポッケ村を拠点に、ティガレックスなどの大型モンスターに挑む。" },
+  { id: 9, name: "モンスターハンターポータブル 2nd G", genre: "ハンティングアクション", platform: "PSP、iOS", description: "ポータブル 2ndを拡張し、G級クエストや、一人での狩りを手伝うオトモアイルーを追加した作品。" },
+  { id: 10, name: "モンスターハンター3（トライ）", genre: "ハンティングアクション", platform: "Wii", description: "モガの村を拠点とし、陸上に加えて水中でもラギアクルスなどのモンスターと戦える。" },
+  { id: 11, name: "モンスターハンターポータブル 3rd", genre: "ハンティングアクション", platform: "PSP、PS3（HD Ver.）", description: "温泉のあるユクモ村で狩りの準備をし、ジンオウガなどを相手に狩猟する。" },
+  { id: 12, name: "モンスターハンター3（トライ）G", genre: "ハンティングアクション", platform: "Nintendo 3DS、Wii U（HD Ver.）", description: "トライの水中戦を引き継ぎ、G級クエストやブラキディオスが登場する作品。" },
+  { id: 13, name: "モンスターハンター4", genre: "ハンティングアクション", platform: "Nintendo 3DS", description: "キャラバンで各地を巡る。段差からのジャンプ攻撃を使い、大型モンスターに乗ることができる。" },
+  { id: 14, name: "モンスターハンター4G", genre: "ハンティングアクション", platform: "Nintendo 3DS", description: "モンスターハンター4を拡張し、G級クエストやセルレギオスを加えた作品。" },
+  { id: 15, name: "モンスターハンタークロス", genre: "ハンティングアクション", platform: "Nintendo 3DS", description: "狩猟スタイルと狩技の組み合わせで、同じ武器種でも立ち回りを変えられる。" },
+  { id: 16, name: "モンスターハンターダブルクロス", genre: "ハンティングアクション", platform: "Nintendo 3DS、Nintendo Switch", description: "クロスを拡張した作品。G級クエストと新しい狩猟スタイルが加わり、バルファルクなどが登場する。" },
+  { id: 17, name: "モンスターハンターワールド：アイスボーン", genre: "ハンティングアクション（大型拡張）", platform: "PS4、Xbox One（海外版）、PC", description: "ワールドの大型拡張。雪と氷に覆われた地域を調査し、マスターランクのクエストに挑む。" },
+  { id: 18, name: "モンスターハンターライズ：サンブレイク", genre: "ハンティングアクション（大型拡張）", platform: "Nintendo Switch、PS4、PS5、Xbox One、Xbox Series X/S、PC", description: "ライズの大型拡張。観測拠点エルガドを拠点に、メル・ゼナなどが登場するマスターランクの狩りへ向かう。" }
 ];
 
 let nextGameId = Math.max(0, ...games.map(game => game.id)) + 1;
