@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>武器種一覧</title>
+</head>
+<body>
+  <h2>武器種一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>武器種名</th><th>分類</th></tr>
+    <% for (const [number, weapon] of weapons.entries()) { %>
+      <tr>
+        <td><%= weapon.id %></td>
+        <td><a href="/weapons/<%= number %>"><%= weapon.name %></a></td>
+        <td><%= weapon.category %></td>
+      </tr>
+    <% } %>
+  </table>
+</body>
+</html>

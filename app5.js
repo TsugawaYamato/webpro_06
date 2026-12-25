@@ -203,6 +203,28 @@ app.post("/monsters", (req, res) => {
   res.redirect("/monsters");
 });
 
+const weapons = [
+  { id: 1, name: "大剣", category: "近接", description: "溜め斬りで一撃を狙う武器。" },
+  { id: 2, name: "双剣", category: "近接", description: "二本の剣で連続攻撃を繰り出す武器。" },
+  { id: 3, name: "スラッシュアックス", category: "近接", description: "斧と剣の形態を切り替えて戦う武器。" },
+  { id: 4, name: "弓", category: "遠距離", description: "矢を放ち、相手との距離を調整しながら戦う武器。" },
+  { id: 5, name: "ライトボウガン", category: "遠距離", description: "弾を使い分けて離れた位置から攻撃する武器。" }
+];
+
+app.get("/weapons", (req, res) => {
+  res.render("weapon_list", { weapons });
+});
+
+app.get("/weapons/:number", (req, res) => {
+  const number = req.params.number;
+  const weapon = weapons[Number(number)];
+  if (!/^\d+$/.test(number) || !weapon) {
+    return res.status(404).send("指定された武器種はありません。");
+  }
+
+  res.render("weapon_detail", { weapon });
+});
+
 let station2 = [
   { id: 1, code: "JE01", name: "東京駅", change: "総武本線，中央線，etc", passengers: 403831, distance: 0 },
   { id: 2, code: "JE02", name: "八丁堀駅", change: "日比谷線", passengers: 31071, distance: 1.2 },
