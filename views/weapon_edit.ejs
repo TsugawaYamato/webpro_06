@@ -6,7 +6,8 @@
 </head>
 <body>
   <h2><%= heading %></h2>
-  <form action="<%= action %>" method="POST">
+  <form action="<%= action %>" method="POST"
+        <% if (weapon.id) { %>data-method="PUT" data-url="<%= back %>"<% } %>>
     <input type="hidden" name="id" value="<%= weapon.id %>">
     <p><label for="name">武器種名</label>
       <input type="text" id="name" name="name" value="<%= weapon.name %>" required></p>
@@ -17,5 +18,6 @@
     <input type="submit" value="<%= button %>">
   </form>
   <p><a href="<%= back %>"><%= backText %></a></p>
+  <script src="/public/record.js"></script>
 </body>
 </html>

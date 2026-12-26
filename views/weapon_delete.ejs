@@ -7,10 +7,12 @@
 <body>
   <h2>武器種の削除確認</h2>
   <p>「<%= weapon.name %>」（<%= weapon.category %>）を削除しますか？</p>
-  <form action="/weapons/delete/<%= number %>" method="POST">
+  <form action="/weapons/delete/<%= number %>" method="POST"
+        data-method="DELETE" data-url="/weapons/<%= number %>">
     <input type="hidden" name="id" value="<%= weapon.id %>">
     <input type="submit" value="削除する">
   </form>
   <p><a href="/weapons/<%= number %>">キャンセルして詳細に戻る</a></p>
+  <script src="/public/record.js"></script>
 </body>
 </html>

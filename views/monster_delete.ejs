@@ -7,10 +7,12 @@
 <body>
   <h2>看板モンスターの削除確認</h2>
   <p><%= monster.code %>の「<%= monster.name %>」を削除しますか？</p>
-  <form action="/monsters/delete/<%= number %>" method="POST">
+  <form action="/monsters/delete/<%= number %>" method="POST"
+        data-method="DELETE" data-url="/monsters/<%= number %>">
     <input type="hidden" name="id" value="<%= monster.id %>">
     <input type="submit" value="削除する">
   </form>
   <p><a href="/monsters/<%= number %>">キャンセルして詳細に戻る</a></p>
+  <script src="/public/record.js"></script>
 </body>
 </html>

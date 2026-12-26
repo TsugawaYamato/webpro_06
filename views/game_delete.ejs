@@ -7,10 +7,12 @@
 <body>
   <h2>ゲーム作品の削除確認</h2>
   <p>「<%= game.name %>」を削除しますか？</p>
-  <form action="/games/delete/<%= number %>" method="POST">
+  <form action="/games/delete/<%= number %>" method="POST"
+        data-method="DELETE" data-url="/games/<%= number %>">
     <input type="hidden" name="id" value="<%= game.id %>">
     <input type="submit" value="削除する">
   </form>
   <p><a href="/games/<%= number %>">キャンセルして詳細に戻る</a></p>
+  <script src="/public/record.js"></script>
 </body>
 </html>

@@ -203,14 +203,28 @@ function readText(value) {
   return text;
 }
 
-// 編集・削除のフォームを開いてから配列の位置が変わっていないか確認する。
-function checkTarget(rows, number, id, res) {
+// 通常のフォームには画面を返し，PUT・DELETEには結果をJSONで返す．
+function changeError(req, res, message) {
+  if (req.method == "POST") return res.send(message);
+  res.json({ error: message });
+}
+
+function changeDone(req, res, list) {
+  if (req.method == "POST") return res.redirect(list);
+  res.json({ list: list });
+}
+
+// フォームを開いてから配列の位置が変わっていないか確認する．
+function checkTarget(rows, req, res) {
+  const number = req.params.number;
+  const id = req.body.id;
   if (!hasNumber(rows, number)) {
-    res.status(404).send("指定されたデータはありません。");
+    res.status(404);
+    changeError(req, res, "指定されたデータはありません。");
     return false;
   }
   if (!validNumber(id) || Number(id) != rows[number].id) {
-    res.send("一覧が変わりました。一覧を開き直してください。");
+    changeError(req, res, "一覧が変わりました。一覧を開き直してください。");
     return false;
   }
   return true;
@@ -303,22 +317,28 @@ app.post("/monsters", (req, res) => {
   res.redirect("/monsters");
 });
 
-app.post("/monsters/update/:number", (req, res) => {
+function updateMonster(req, res) {
   const number = req.params.number;
-  if (!checkTarget(mh, number, req.body.id, res)) return;
+  if (!checkTarget(mh, req, res)) return;
   const row = readMonster(req.body);
-  if (!row) return res.send("作品名と看板モンスター名を入力してください。");
+  if (!row) return changeError(req, res, "作品名と看板モンスター名を入力してください。");
   row.id = mh[number].id;
   mh[number] = row;
-  res.redirect("/monsters");
-});
+  changeDone(req, res, "/monsters");
+}
 
-app.post("/monsters/delete/:number", (req, res) => {
+app.put("/monsters/:number", updateMonster);
+app.post("/monsters/update/:number", updateMonster);
+
+function deleteMonster(req, res) {
   const number = req.params.number;
-  if (!checkTarget(mh, number, req.body.id, res)) return;
+  if (!checkTarget(mh, req, res)) return;
   mh.splice(number, 1);
-  res.redirect("/monsters");
-});
+  changeDone(req, res, "/monsters");
+}
+
+app.delete("/monsters/:number", deleteMonster);
+app.post("/monsters/delete/:number", deleteMonster);
 
 // 武器種の画面
 app.get("/weapons", (req, res) => {
@@ -370,22 +390,28 @@ app.post("/weapons", (req, res) => {
   res.redirect("/weapons");
 });
 
-app.post("/weapons/update/:number", (req, res) => {
+function updateWeapon(req, res) {
   const number = req.params.number;
-  if (!checkTarget(weapons, number, req.body.id, res)) return;
+  if (!checkTarget(weapons, req, res)) return;
   const row = readWeapon(req.body);
-  if (!row) return res.send("武器種名と特徴を入力し，分類には「近接」または「遠距離」を入力してください．");
+  if (!row) return changeError(req, res, "武器種名と特徴を入力し，分類には「近接」または「遠距離」を入力してください．");
   row.id = weapons[number].id;
   weapons[number] = row;
-  res.redirect("/weapons");
-});
+  changeDone(req, res, "/weapons");
+}
 
-app.post("/weapons/delete/:number", (req, res) => {
+app.put("/weapons/:number", updateWeapon);
+app.post("/weapons/update/:number", updateWeapon);
+
+function deleteWeapon(req, res) {
   const number = req.params.number;
-  if (!checkTarget(weapons, number, req.body.id, res)) return;
+  if (!checkTarget(weapons, req, res)) return;
   weapons.splice(number, 1);
-  res.redirect("/weapons");
-});
+  changeDone(req, res, "/weapons");
+}
+
+app.delete("/weapons/:number", deleteWeapon);
+app.post("/weapons/delete/:number", deleteWeapon);
 
 // ゲーム作品の画面
 app.get("/games", (req, res) => {
@@ -437,22 +463,28 @@ app.post("/games", (req, res) => {
   res.redirect("/games");
 });
 
-app.post("/games/update/:number", (req, res) => {
+function updateGame(req, res) {
   const number = req.params.number;
-  if (!checkTarget(games, number, req.body.id, res)) return;
+  if (!checkTarget(games, req, res)) return;
   const row = readGame(req.body);
-  if (!row) return res.send("作品名・ジャンル・対応機種・概要を入力してください。");
+  if (!row) return changeError(req, res, "作品名・ジャンル・対応機種・概要を入力してください。");
   row.id = games[number].id;
   games[number] = row;
-  res.redirect("/games");
-});
+  changeDone(req, res, "/games");
+}
 
-app.post("/games/delete/:number", (req, res) => {
+app.put("/games/:number", updateGame);
+app.post("/games/update/:number", updateGame);
+
+function deleteGame(req, res) {
   const number = req.params.number;
-  if (!checkTarget(games, number, req.body.id, res)) return;
+  if (!checkTarget(games, req, res)) return;
   games.splice(number, 1);
-  res.redirect("/games");
-});
+  changeDone(req, res, "/games");
+}
+
+app.delete("/games/:number", deleteGame);
+app.post("/games/delete/:number", deleteGame);
 
 let station2 = [
   { id: 1, code: "JE01", name: "東京駅", change: "総武本線，中央線，etc", passengers: 403831, distance: 0 },

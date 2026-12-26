@@ -6,7 +6,8 @@
 </head>
 <body>
   <h2><%= heading %></h2>
-  <form action="<%= action %>" method="POST">
+  <form action="<%= action %>" method="POST"
+        <% if (game.id) { %>data-method="PUT" data-url="<%= back %>"<% } %>>
     <input type="hidden" name="id" value="<%= game.id %>">
     <p><label for="name">作品名</label>
       <input type="text" id="name" name="name" value="<%= game.name %>" required></p>
@@ -19,5 +20,6 @@
     <input type="submit" value="<%= button %>">
   </form>
   <p><a href="<%= back %>"><%= backText %></a></p>
+  <script src="/public/record.js"></script>
 </body>
 </html>

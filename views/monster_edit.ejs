@@ -6,7 +6,8 @@
 </head>
 <body>
   <h2><%= heading %></h2>
-  <form action="<%= action %>" method="POST">
+  <form action="<%= action %>" method="POST"
+        <% if (monster.id) { %>data-method="PUT" data-url="<%= back %>"<% } %>>
     <input type="hidden" name="id" value="<%= monster.id %>">
     <p><label for="code">作品名（略称）</label>
       <input type="text" id="code" name="code" value="<%= monster.code %>" required></p>
@@ -15,5 +16,6 @@
     <input type="submit" value="<%= button %>">
   </form>
   <p><a href="<%= back %>"><%= backText %></a></p>
+  <script src="/public/record.js"></script>
 </body>
 </html>

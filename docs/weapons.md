@@ -38,9 +38,13 @@ flowchart TD
 | GET | `/weapons/create` | 空の登録フォームを表示する |
 | POST | `/weapons` | 新しいIDを付けて配列の末尾に追加し，一覧に戻る |
 | GET | `/weapons/edit/:number` | 現在の値を編集フォームに表示する |
-| POST | `/weapons/update/:number` | IDを保持して内容を更新し，一覧に戻る |
+| PUT | `/weapons/:number` | IDを保持して内容を更新する |
+| POST | `/weapons/update/:number` | JavaScript無効時にIDを保持して内容を更新する |
 | GET | `/weapons/delete/:number` | 削除する武器種名と分類を表示する |
-| POST | `/weapons/delete/:number` | 指定した1件を削除し，一覧に戻る |
+| DELETE | `/weapons/:number` | 指定した1件を削除する |
+| POST | `/weapons/delete/:number` | JavaScript無効時に指定した1件を削除する |
+
+PUT・DELETEを使うため，`preventDefault()` でフォームの通常送信を止め，`fetch` で送信する．`FormData` でIDと入力値を取得し，値に含まれる「&」や「+」を正しく送るために `URLSearchParams` で符号化する．成功時はJSONで受け取った一覧のURLに移動する．
 
 ## 入力と対象の確認
 
