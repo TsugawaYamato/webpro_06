@@ -4,9 +4,9 @@
 
 ## 導入と起動
 
-動作確認環境はmacOS，Node.js v26.12.1，npm 11.20.0，Express 4.22.3，EJS 3.1.10．
+macOSでNode.js v26.12.1，npm 11.20.0，Express 4.22.3，EJS 3.1.10を使って動作を確認した．
 
-GitとNode.jsを用意し，初回は次のコマンドを実行する．
+初回はGitとNode.jsを用意し，ターミナルで次のコマンドを順に実行する．
 
 ```sh
 git clone https://github.com/TsugawaYamato/webpro_06.git
@@ -15,11 +15,11 @@ npm install
 node app5.js
 ```
 
-起動後，同じパソコンで[看板モンスター一覧](http://localhost:8080/monsters)，[武器種一覧](http://localhost:8080/weapons)，[ゲーム作品一覧](http://localhost:8080/games)を開く．
+サーバが起動したら，同じパソコンのブラウザで[看板モンスター一覧](http://localhost:8080/monsters)，[武器種一覧](http://localhost:8080/weapons)，[ゲーム作品一覧](http://localhost:8080/games)を開く．
 
 ## 停止と再起動
 
-起動したターミナルで `Control+C` を押す．再起動時は `webpro_06` で `node app5.js` を実行する．
+サーバを止めるには，起動に使ったターミナルで `Control+C` を押す．再び起動するには，`webpro_06` で `node app5.js` を実行する．
 
 ## 起動時のエラー
 
@@ -29,6 +29,6 @@ node app5.js
 | `EADDRINUSE` | 8080番の使用状況を確認し，自分が起動したサーバがあれば停止する |
 | `Failed to lookup view` | 起動したディレクトリに `views` があるか確認する |
 
-## 制約
+## データの保存と更新
 
-データはメモリ上に保存し，再起動時に初期状態に戻る．同じIDを複数人が編集した場合は，最後の更新が反映される．削除や再起動後は一覧から対象を選び直す．
+データはメモリ上にのみ保存されるため，サーバを再起動すると初期状態に戻る．複数人が同じデータを編集した場合は，最後に更新した内容が残る．

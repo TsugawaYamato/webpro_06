@@ -38,18 +38,20 @@ flowchart TD
 | POST | `/monsters` | 新しいIDを付けて配列の末尾に追加し，一覧に戻る |
 | GET | `/monsters/edit/:number` | 現在の値を編集フォームに表示する |
 | PUT | `/monsters/:number` | IDを保持して内容を更新する |
-| POST | `/monsters/update/:number` | JavaScript無効時にIDを保持して内容を更新する |
+| POST | `/monsters/update/:number` | JavaScriptが無効な場合に，IDを変えずに更新する |
 | GET | `/monsters/delete/:number` | 削除する作品名の略称と看板モンスター名を表示する |
 | DELETE | `/monsters/:number` | 指定した1件を削除する |
-| POST | `/monsters/delete/:number` | JavaScript無効時に指定した1件を削除する |
+| POST | `/monsters/delete/:number` | JavaScriptが無効な場合に，指定した1件を削除する |
 
-PUT・DELETEを使うため，`preventDefault()` でフォームの通常送信を止め，`fetch` で送信する．`FormData` でIDと入力値を取得し，値に含まれる「&」や「+」を正しく送るために `URLSearchParams` で符号化する．成功時はJSONで受け取った一覧のURLに移動する．
+[更新と削除の仕組み](../spec.md#更新と削除の仕組み)
 
 ## 入力と対象の確認
 
-- 入力欄はすべて必須．未入力や空白のみの場合は登録・更新せず，入力を促す．
-- `number` は0から始まる配列の位置を示す．該当するデータがなければ404を返す．
-- 更新・削除時にフォームのIDと対象のIDが異なる場合は，処理を中止し，一覧を開き直すよう案内する．
+「MH」と「MHP」のリオレウスには別々のIDが付いているため，片方を編集しても，もう片方のデータは変わらない．
+
+- 空欄や空白だけの項目がある場合は，登録や更新を行わない．
+- URLの `number` は配列の先頭を0とした位置を表す．その位置にデータがなければ404を返す．
+- フォームのIDとその位置にある看板モンスターのIDが異なる場合は，更新や削除を中止し，一覧を開き直すよう案内する．
 
 ## 参考資料
 
